@@ -534,7 +534,7 @@ The following commands build an image with a default reloadable process type.
 
 {{< code/copyable >}}
 pack build samples/java \
-  --path java/jar \
+  --path java/maven \
   --env BP_LIVE_RELOAD_ENABLED=true
 {{< /code/copyable >}}
 
@@ -614,7 +614,7 @@ The following command builds a debug-enabled image.
 
 {{< code/copyable >}}
 pack build samples/java \
-  --path java/jar
+  --path java/maven
 {{< /code/copyable >}}
 
 To run an image with the debug port published:
@@ -635,7 +635,7 @@ The following command builds a JMX-enabled image.
 
 {{< code/copyable >}}
 pack build samples/java \
-  --path java/jar
+  --path java/maven
 {{< /code/copyable >}}
 
 To run an image with the JMX port published:
@@ -708,7 +708,7 @@ The following command builds a JFR-enabled image.
 
 {{< code/copyable >}}
 pack build samples/java \
-  --path java/jar
+  --path java/maven
 {{< /code/copyable >}}
 
 To run an image with JFR enabled and optionally configure it with custom arguments:
