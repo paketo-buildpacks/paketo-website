@@ -49,8 +49,8 @@ The following example uses an environment variable to configure the JVM version 
 
 {{< code/copyable >}}
 pack build samples/java  \
-  --path java/jar \
-  --env BP_JVM_VERSION=8
+  --path java/maven \
+  --env BP_JVM_VERSION=17
 {{< /code/copyable >}}
 
 During the build process, a buildpack may invoke other programs that accept configuration via the environment. Users may configure these tools as they would normally. For example, the command below configures the JVM memory settings for the JVM running Maven using [`MAVEN_OPTS`][maven opts].
