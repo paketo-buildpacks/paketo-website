@@ -312,7 +312,15 @@ This placeholder can also be used together with a path prefix. E.g.: `https://mi
 
 #### Schemes and Authentication
 Dependency mirror URIs can either use the `https` or `file` schemes and include basic authentication credentials, should the mirror require them.  
-The credentials can be passed to the server using the format `https://[username]:[password]@mirror.example.org`.
+The credentials can be passed to the server using the format `https://[username]:[password]@mirror.example.org`.  
+Characters with a special meaning in URIs, such as `/`, `@` or `,`, must be URL-encoded in the username and password, e.g. `/` as `%2F`.
+
+To keep the credentials out of the URI, an `https` mirror can instead send an `Authorization` header read from the environment variable named by the `auth-header-env` argument. The build fails if that variable is not set or empty.
+```
+export MIRROR_AUTH="Bearer <token>"
+pack build <app> --env MIRROR_AUTH --env BP_DEPENDENCY_MIRROR="https://mirror.example.org,auth-header-env=MIRROR_AUTH"
+```
+For basic authentication, set the variable to `Basic <base64 of username:password>`.
 
 #### Setting Hostname Mirrors
 Individual mirrors may be set for each hostname of the dependencies' original URIs.  
